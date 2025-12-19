@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Good Vibes for Mi ✨</title>
+  <meta name="color-scheme" content="dark" />
+  <style>
+    :root{
+      --bg1:#070a16;
+      --bg2:#140b2d;
+      --glass: rgba(255,255,255,.09);
+      --stroke: rgba(255,255,255,.16);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --shadow: 0 22px 70px rgba(0,0,0,.55);
+      --r: 26px;
+      --a1: rgba(120,220,255,.95);
+      --a2: rgba(255,140,210,.95);
+      --a3: rgba(160,255,180,.9);
+    }
+
+    *{ box-sizing:border-box }
+    html,body{ height:100% }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      overflow:hidden;
+      background:
+        radial-gradient(1200px 750px at 12% 18%, rgba(135, 105, 255,.40), transparent 62%),
+        radial-gradient(900px 600px at 88% 28%, rgba(70, 230, 255,.22), transparent 60%),
+        radial-gradient(900px 650px at 50% 110%, rgba(255, 120, 200,.18), transparent 60%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+    }
+
+    /* background canvas */
+    #fx{
+      position:fixed;
+      inset:0;
+      width:100%;
+      height:100%;
+      z-index:0;
+    }
+
+    /* soft grain overlay */
+    .grain{
+      position:fixed;
+      inset:-20%;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.20'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+      opacity: .22;
+      pointer-events:none;
+      z-index:1;
+      transform: rotate(10deg);
+    }
+
+    main{
+      position:relative;
+      z-index:2;
+      height:100%;
+      display:grid;
+      place-items:center;
+      padding:24px;
+    }
+
+    .shell{
+      width:min(980px, 98vw);
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){
+      body{ overflow:auto }
+      main{ height:auto; min-height:100% }
+      .shell{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      border-radius: var(--r);
+      border: 1px solid var(--stroke);
+      background: var(--glass);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(520px 260px at 10% 12%, rgba(120,220,255,.16), transparent 60%),
+        radial-gradient(520px 260px at 92% 24%, rgba(255,140,210,.14), transparent 60%),
+        radial-gradient(520px 300px at 50% 110%, rgba(160,255,180,.12), transparent 62%);
+      opacity:.85;
+      pointer-events:none;
+    }
+
+    .left{
+      padding:22px 22px 18px;
+    }
+
+    .top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      position:relative;
+    }
+
+    h1{
+      margin:0;
+      font-size: clamp(32px, 4.8vw, 48px);
+      letter-spacing:.2px;
+      text-shadow:
+        0 0 18px rgba(140, 120, 255, .35),
+        0 0 44px rgba(80, 220, 255, .20);
+    }
+
+    .sub{
+      margin:10px 0 0;
+      color: var(--muted);
+      line-height:1.55;
+      max-width: 52ch;
+      position:relative;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.16);
+      color: var(--muted);
+      font-size: 12px;
+      white-space:nowrap;
+      user-select:none;
+      position:relative;
+    }
+
+    .divider{
+      height:1px;
+      margin:18px 0 14px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.25), transparent);
+      position:relative;
+    }
+
+    .bubble{
+      border-radius: 20px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.18);
+      padding: 16px 14px;
+      position:relative;
+      overflow:hidden;
+      min-height: 180px;
+    }
+
+    .bubble::before{
+      content:"";
+      position:absolute;
+      inset:-10px;
+      background:
+        radial-gradient(420px 220px at 14% 18%, rgba(120,220,255,.18), transparent 60%),
+        radial-gradient(520px 240px at 92% 30%, rgba(255,140,210,.14), transparent 62%);
+      opacity:.75;
+      pointer-events:none;
+    }
+
+    .msg{
+      position:relative;
+      margin:0;
+      font-size: clamp(16px, 2.0vw, 20px);
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .sig{
+      position:relative;
+      margin:12px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top: 14px;
+      align-items:center;
+      position:relative;
+    }
+
+    .btn{
+      cursor:pointer;
+      border:none;
+      padding: 11px 14px;
+      border-radius: 16px;
+      color: var(--text);
+      background: rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      transition: transform .12s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-weight: 780;
+      user-select:none;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.16);
+      border-color: rgba(255,255,255,.30);
+      box-shadow: 0 12px 28px rgba(0,0,0,.25);
+    }
+    .btn:active{ transform: translateY(0) scale(.99) }
+
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(120,220,255,.24), rgba(255,140,210,.20));
+      border-color: rgba(255,255,255,.28);
+    }
+    .btn.ghost{ background: transparent; }
+
+    .toggle{
+      margin-left:auto;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      color: var(--muted);
+      font-size: 12px;
+      user-select:none;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.10);
+    }
+    .toggle input{ accent-color: rgba(120,220,255,.9); }
+
+    .foot{
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      position:relative;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .mini{
+      font-size:12px;
+      color: var(--muted);
+      opacity:.95;
+    }
+
+    /* Right panel */
+    .right{
+      padding: 16px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .mascotWrap{
+      width:100%;
+      aspect-ratio: 1/1;
+      border-radius: 24px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.16);
+      box-shadow: 0 18px 60px rgba(0,0,0,.35);
+      display:grid;
+      place-items:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .mascotWrap::before{
+      content:"";
+      position:absolute;
+      inset:-30%;
+      background:
+        radial-gradient(300px 220px at 30% 30%, rgba(120,220,255,.22), transparent 60%),
+        radial-gradient(340px 260px at 70% 40%, rgba(255,140,210,.18), transparent 62%);
+      transform: rotate(10deg);
+      opacity:.85;
+      pointer-events:none;
+    }
+
+    /* Original chibi blob (anime-ish vibes, not a character) */
+    .chibi{
+      position:relative;
+      width: 210px;
+      height: 210px;
+      animation: floaty 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 18px 24px rgba(0,0,0,.25));
+    }
+    @keyframes floaty{
+      0%,100%{ transform: translateY(0px) }
+      50%{ transform: translateY(-11px) }
+    }
+
+    .bodyBlob{
+      position:absolute;
+      inset: 18px;
+      border-radius: 44% 56% 52% 48% / 50% 44% 56% 50%;
+      background:
+        radial-gradient(120px 86px at 28% 26%, rgba(255,255,255,.28), transparent 62%),
+        radial-gradient(150px 130px at 70% 75%, rgba(120,220,255,.18), transparent 60%),
+        linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.06));
+      border: 1px solid rgba(255,255,255,.22);
+      animation: squish 2.8s ease-in-out infinite;
+    }
+    @keyframes squish{
+      0%,100%{ transform: scale(1) rotate(-2deg) }
+      50%{ transform: scale(1.04,.98) rotate(2deg) }
+    }
+
+    .face{
+      position:absolute;
+      left:50%;
+      top:52%;
+      width: 128px;
+      height: 82px;
+      transform: translate(-50%,-50%);
+    }
+    .eye{
+      position:absolute;
+      top: 18px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.35);
+      box-shadow: inset 0 -6px 0 rgba(255,255,255,.15);
+      overflow:hidden;
+    }
+    .eye::after{
+      content:"";
+      position:absolute;
+      width: 10px; height: 10px;
+      border-radius: 999px;
+      left: 7px; top: 6px;
+      background: rgba(255,255,255,.85);
+    }
+    .eye.left{ left: 12px; }
+    .eye.right{ right: 12px; }
+
+    .mouth{
+      position:absolute;
+      left:50%;
+      top: 56px;
+      width: 30px;
+      height: 14px;
+      border-bottom: 4px solid rgba(0,0,0,.30);
+      border-radius: 0 0 999px 999px;
+      transform: translateX(-50%);
+    }
+
+    .blush{
+      position:absolute;
+      top: 54px;
+      width: 22px; height: 12px;
+      border-radius: 999px;
+      background: rgba(255,140,210,.25);
+      filter: blur(.1px);
+    }
+    .blush.left{ left: 2px; }
+    .blush.right{ right: 2px; }
+
+    .sparkle{
+      position:absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.85);
+      box-shadow: 0 0 18px rgba(120,220,255,.45);
+      opacity:0;
+      transform: scale(.7);
+      pointer-events:none;
+    }
+
+    .label{
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:10px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.14);
+      color: var(--muted);
+      font-size: 12px;
+      user-select:none;
+      position:relative;
+    }
+
+    .chips{
+      width:100%;
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      justify-content:center;
+    }
+    .chip{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      font-size: 12px;
+      user-select:none;
+    }
+
+    /* message transition */
+    .pop{
+      animation: pop .55s cubic-bezier(.2,1,.2,1) both;
+    }
+    @keyframes pop{
+      from{ opacity:0; transform: translateY(10px) scale(.985) }
+      to{ opacity:1; transform: translateY(0) scale(1) }
+    }
+    .wiggle{
+      animation: wiggle .55s ease both;
+    }
+    @keyframes wiggle{
+      0%{ transform: translateY(0) rotate(0deg) }
+      30%{ transform: translateY(-6px) rotate(-3deg) }
+      60%{ transform: translateY(2px) rotate(3deg) }
+      100%{ transform: translateY(0) rotate(0deg) }
+    }
+
+    /* scroll area for all messages */
+    details{
+      margin-top: 14px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.14);
+      overflow:hidden;
+      position:relative;
+    }
+    summary{
+      cursor:pointer;
+      list-style:none;
+      padding: 12px 14px;
+      color: var(--text);
+      user-select:none;
+      font-weight: 750;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    .all{
+      max-height: 240px;
+      overflow:auto;
+      padding: 10px 14px 14px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .all ul{
+      padding-left: 18px;
+      margin: 8px 0 0;
+    }
+    .all li{ margin: 8px 0; }
+    .all code{
+      background: rgba(255,255,255,.08);
+      padding: 2px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.10);
+      color: rgba(255,255,255,.86);
+    }
+
+    /* prettier scrollbars */
+    *{
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,.24) transparent;
+    }
+    *::-webkit-scrollbar{ height:10px; width:10px; }
+    *::-webkit-scrollbar-thumb{
+      background: rgba(255,255,255,.22);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+    *::-webkit-scrollbar-track{ background: transparent; }
+
+    @media (prefers-reduced-motion: reduce){
+      *{ animation:none!important; transition:none!important; }
+      #fx{ display:none; }
+      body{ overflow:auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="fx"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main>
+    <section class="shell">
+      <!-- LEFT -->
+      <div class="card">
+        <div class="left">
+          <div class="top">
+            <div>
+              <h1>Good Vibes for <span id="nameTitle">Mi</span> ✨</h1>
+              <p class="sub">
+                Click any button whenever you want a boost. This is a tiny corner of the internet that believes in you, Mi.
+              </p>
+            </div>
+            <div class="pill" title="How many boosts delivered">
+              🌙 <span id="counter">0</span> boosts delivered
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="bubble" aria-live="polite">
+            <p id="message" class="msg pop">Xin Chao Mi! 💛\n\nWhenever you’re ready, tap “Give me a good vibe”.</p>
+            <p id="sig" class="sig">— someone rooting for you 🌟</p>
+          </div>
+
+          <div class="actions">
+            <button id="btn" class="btn primary">Give me a good vibe ✨</button>
+            <button id="btnMini" class="btn">Tiny pep talk 🌸</button>
+            <button id="btnCalm" class="btn ghost">Calm-down vibe 🫧</button>
+
+            <label class="toggle" title="Optional little pop sound">
+              <input id="sound" type="checkbox" />
+              pop sound
+            </label>
+          </div>
+
+          <details>
+            <summary>
+              <span>See all messages (covers everything)</span>
+              <span class="mini">▼</span>
+            </summary>
+            <div class="all">
+              <div class="mini">Tip: you can search this page (Ctrl/⌘ + F) for a vibe like <code>calm</code> or <code>progress</code>.</div>
+              <ul id="allList"></ul>
+            </div>
+          </details>
+
+          <div class="foot">
+            <span class="mini">Made with good vibes & zero pressure.</span>
+            <span class="mini">PS: drink water + breathe + one small step.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="card">
+        <div class="right">
+          <div class="mascotWrap" aria-label="Cute animated cheer mascot">
+            <div class="chibi" id="chibi">
+              <div class="bodyBlob"></div>
+              <div class="face">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="mouth"></div>
+                <div class="blush left"></div>
+                <div class="blush right"></div>
+              </div>
+            </div>
+
+            <div class="sparkle" style="left:18%; top:22%"></div>
+            <div class="sparkle" style="left:78%; top:26%"></div>
+            <div class="sparkle" style="left:66%; top:78%"></div>
+            <div class="sparkle" style="left:28%; top:72%"></div>
+          </div>
+
+          <div class="label">✨ original “anime-ish” chibi cheer blob (not based on any character)</div>
+
+          <div class="chips">
+            <div class="chip">Focus</div>
+            <div class="chip">Calm</div>
+            <div class="chip">Confidence</div>
+            <div class="chip">Soft Motivation</div>
+          </div>
+
+          <div class="mini" style="text-align:center; max-width: 40ch;">
+            Whenever a message changes, the mascot does a little “anime pop” + sparkles ✨
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =======================
+    // Pretty background FX
+    // =======================
+    const canvas = document.getElementById("fx");
+    const ctx = canvas.getContext("2d");
+    let W=0, H=0, dpr=1;
+
+    function resize(){
+      dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+      W = canvas.width = Math.floor(innerWidth * dpr);
+      H = canvas.height = Math.floor(innerHeight * dpr);
+      canvas.style.width = innerWidth + "px";
+      canvas.style.height = innerHeight + "px";
+    }
+    addEventListener("resize", resize);
+    resize();
+
+    const stars = [];
+    function seedStars(){
+      stars.length = 0;
+      const count = Math.floor((innerWidth * innerHeight) / 16000);
+      for(let i=0;i<count;i++){
+        stars.push({
+          x: Math.random()*W,
+          y: Math.random()*H,
+          r: (Math.random()*1.8+0.6)*dpr,
+          a: Math.random()*0.7+0.1,
+          tw: Math.random()*0.9+0.2
+        });
+      }
+    }
+    seedStars();
+    addEventListener("resize", seedStars);
+
+    let bits = [];
+    function burst(n=110){
+      const cx = W/2, cy = H/3;
+      for(let i=0;i<n;i++){
+        const ang = Math.random()*Math.PI*2;
+        const sp = (Math.random()*5 + 3) * dpr;
+        bits.push({
+          x: cx, y: cy,
+          vx: Math.cos(ang)*sp,
+          vy: Math.sin(ang)*sp - 2*dpr,
+          g: (Math.random()*0.18 + 0.12) * dpr,
+          s: (Math.random()*7+3)*dpr,
+          a: 1,
+          rot: Math.random()*Math.PI,
+          vr: (Math.random()*0.25-0.125)
+        });
+      }
+    }
+
+    function tick(){
+      ctx.clearRect(0,0,W,H);
+
+      for(const s of stars){
+        s.a += (Math.random()-0.5) * 0.02 * s.tw;
+        s.a = Math.max(0.05, Math.min(0.9, s.a));
+        ctx.globalAlpha = s.a;
+        ctx.fillStyle = "white";
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      bits = bits.filter(p => p.a > 0);
+      for(const p of bits){
+        p.vy += p.g;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        p.a -= 0.012;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.max(0, p.a);
+        const hue = (p.x / W) * 360;
+        ctx.fillStyle = `hsl(${hue} 90% 65%)`;
+        ctx.fillRect(-p.s/2, -p.s/2, p.s, p.s*0.6);
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    // =======================
+    // Messages for Mi
+    // =======================
+    const NAME = "Mi";
+    document.getElementById("nameTitle").textContent = NAME;
+
+    const msgEl = document.getElementById("message");
+    const sigEl = document.getElementById("sig");
+    const counterEl = document.getElementById("counter");
+    const chibiEl = document.getElementById("chibi");
+    const sparkles = Array.from(document.querySelectorAll(".sparkle"));
+
+    let count = 0;
+
+    const fullBoosts = [
+      `Mi, you’re doing better than you think.\nKeep going — your future self is already proud.`,
+      `Deep breath, Mi.\nYou don’t need perfect. You need progress — and you’re making it.`,
+      `Mi, your brain is literally building new connections right now.\nThat’s what effort looks like.`,
+      `You’ve got this, Mi.\nOne question. One page. One step. Repeat.`,
+      `Mi, even if today feels messy,\nit still counts. You showed up.`,
+      `Small wins are still wins, Mi.\nA 20-minute focus session is powerful.`,
+      `Mi, you’re not behind.\nYou’re on *your* timeline — and it’s working.`,
+      `If it’s hard, it means it matters.\nYou can do hard things, Mi.`,
+      `Mi, you’re allowed to rest.\nRest is part of the plan, not a failure.`,
+      `Mi, your effort is real.\nAnd it’s going to pay off.`,
+      `Remember, Mi: calm is a skill.\nAnd you’re practicing it right now.`,
+      `Mi, you are capable.\nYou’re consistent.\nYou’re going to be okay.`,
+      `Even if it’s not perfect, Mi,\nit can still be amazing.`,
+      `Mi, you don’t have to feel motivated to begin.\nBegin first — motivation follows.`,
+      `Mi, you’re closer than you were yesterday.\nThat matters. A lot.`,
+      `When your mind says “too much,” answer with “one thing.”\nYou’ve got one thing, Mi.`,
+      `Mi, your best doesn’t have to look like anyone else’s best.\nYours is valid.`,
+      `You are allowed to learn at your pace, Mi.\nSpeed is not the goal — understanding is.`,
+      `Mi, you can be nervous *and* brave at the same time.\nThat’s what courage is.`,
+      `Mi, today’s effort is tomorrow’s confidence.`,
+      `Mi, your future is not decided by one bad moment.\nKeep going.`,
+      `Mi, you’re not alone in this.\nSomeone out there is cheering for you (hi).`,
+      `Mi, your hard work is visible — even if you can’t feel it yet.`,
+      `Mi, you can do a lot with a little time.\nStart with 10 minutes.`,
+      `Mi, you’re not “behind.”\nYou’re building. Builders take time.`,
+      `Mi, your kindness is a strength.\nSo is your determination.`,
+      `Mi, you’re allowed to ask for help.\nIt’s smart, not weak.`,
+      `Mi, take a sip of water.\nNow take the next small step.`,
+      `Mi, you’ll be proud of yourself for not giving up.`,
+      `Mi, you’re going to be okay.\nNot because it’s easy — because you’re strong.`,
+      `Mi, you have handled hard days before.\nYou can handle this one too.`,
+      `Mi, you’re capable of surprising yourself in a good way.`,
+      `Mi, you’re building momentum.\nKeep the chain going.`,
+      `Mi, the effort you put in counts — even if it’s quiet effort.`,
+      `Mi, trust the process.\nYour brain is working even while you rest.`,
+      `Mi, you don’t need to do it all today.\nJust do something today.`,
+      `Mi, a “meh” study day still moves you forward.`,
+      `Mi, you deserve to feel proud.\nYou’re trying — and that’s huge.`,
+      `Mi, let’s go: slow + steady + calm.\nThat’s the power combo.`,
+      `Mi, you’re growing.\nGrowing feels uncomfortable sometimes — it’s still good.`,
+      `Mi, you’re more resilient than you realize.`,
+      `Mi, today: less overthinking, more tiny actions.`,
+      `Mi, you can do hard things kindly.\nTo yourself too.`,
+      `Mi, you’re allowed to reset.\nA reset is not a restart.`,
+      `Mi, you’re not “late.”\nYou’re right on time for your own life.`,
+      `Mi, one step taken beats 100 steps imagined.`,
+      `Mi, you are doing enough.\nAnd you can keep going.`,
+    ];
+
+    const tinyPep = [
+      `Mi: tiny steps = huge results.`,
+      `Mi, you’re built for this.`,
+      `You got this, Mi 🌟`,
+      `Mi, keep it simple. Keep it moving.`,
+      `Mi, focus on the next 5 minutes.`,
+      `Mi, your effort is enough.`,
+      `Mi, start small. Stay steady.`,
+      `Mi, you’re doing great — quietly, steadily.`,
+      `Mi, breathe. You’re okay.`,
+      `Mi, one page. One win.`,
+      `Mi, progress > perfection.`,
+      `Mi, you’re stronger than the stress.`,
+    ];
+
+    const calmVibes = [
+      `Mi, unclench your shoulders.\nSlow inhale… slow exhale.\nYou’re safe. You’re okay.`,
+      `Mi, it’s okay to feel stressed.\nTry: water + breathe + one small task.`,
+      `Mi, let’s zoom out.\nYou’re doing your best — that’s genuinely impressive.`,
+      `Mi, you don’t have to carry everything at once.\nOne thing. Then the next.`,
+      `Mi, if your mind is loud:\nwrite 3 worries down, then choose 1 action.`,
+      `Mi, your feelings are valid.\nAnd they don’t get to decide your future.`,
+      `Mi, rest your eyes for 20 seconds.\nThen come back gently.`,
+      `Mi, you’re allowed to pause.\nPause is strategy, not quitting.`,
+      `Mi, be kind to yourself.\nYou’re doing the work.`,
+      `Mi, take the pressure off.\nWe’re aiming for “better,” not “perfect.”`,
+    ];
+
+    // Populate "all messages" list (covers everything)
+    const all = [...fullBoosts, ...tinyPep, ...calmVibes];
+    const ul = document.getElementById("allList");
+    all.forEach(m => {
+      const li = document.createElement("li");
+      li.textContent = m;
+      ul.appendChild(li);
+    });
+
+    function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+
+    // Sparkle animation
+    function sparklePing(){
+      for(const s of sparkles){
+        s.style.transition = "none";
+        s.style.opacity = "0";
+        s.style.transform = "scale(.7)";
+      }
+      sparkles.forEach((s, i) => {
+        setTimeout(() => {
+          s.style.transition = "opacity .35s ease, transform .55s ease";
+          s.style.opacity = "1";
+          s.style.transform = "scale(1)";
+          setTimeout(() => {
+            s.style.opacity = "0";
+            s.style.transform = "scale(.85)";
+          }, 460);
+        }, i*90);
+      });
+    }
+
+    function chibiWiggle(){
+      chibiEl.classList.remove("wiggle");
+      void chibiEl.offsetWidth;
+      chibiEl.classList.add("wiggle");
+    }
+
+    function popMessage(text){
+      msgEl.classList.remove("pop");
+      void msgEl.offsetWidth;
+      msgEl.textContent = text;
+      msgEl.classList.add("pop");
+    }
+
+    // Optional tiny sound
+    const soundToggle = document.getElementById("sound");
+    let audioCtx = null;
+    function popSound(){
+      if(!soundToggle.checked) return;
+      audioCtx ||= new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = "triangle";
+      o.frequency.value = 660;
+      g.gain.value = 0.04;
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start();
+      o.frequency.exponentialRampToValueAtTime(330, audioCtx.currentTime + 0.08);
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.09);
+      o.stop(audioCtx.currentTime + 0.095);
+    }
+
+    function deliver(kind){
+      count++;
+      counterEl.textContent = String(count);
+
+      let text;
+      if(kind === "tiny") text = pick(tinyPep);
+      else if(kind === "calm") text = pick(calmVibes);
+      else text = pick(fullBoosts);
+
+      if(!text.includes(NAME)) text = `${NAME}, ${text}`;
+      popMessage(text);
+      sigEl.textContent = `— someone rooting for you, ${NAME} 🌟`;
+
+      burst(kind === "calm" ? 70 : 120);
+      sparklePing();
+      chibiWiggle();
+      popSound();
+    }
+
+    document.getElementById("btn").addEventListener("click", () => deliver("full"));
+    document.getElementById("btnMini").addEventListener("click", () => deliver("tiny"));
+    document.getElementById("btnCalm").addEventListener("click", () => deliver("calm"));
+
+    // Friendly intro burst
+    setTimeout(() => burst(80), 450);
+  </script>
+</body>
+</html>
